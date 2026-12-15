@@ -1,0 +1,55 @@
+/* Shared styles for Peer Mart authentication pages */
+.auth-page {
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 10%, #394554 0, transparent 35%), var(--page);
+}
+.auth-nav { justify-content: space-between; }
+.auth-nav .brand { margin-right: 0; }
+.auth-back { color: var(--muted); font-size: 14px; }
+.auth-shell {
+  min-height: calc(100vh - 74px);
+  display: grid;
+  place-items: center;
+  padding: 42px 18px;
+}
+.auth-card {
+  width: min(100%, 460px);
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 24px 70px #10151d55;
+}
+.signup-card { width: min(100%, 520px); }
+.auth-card h1 { margin: 20px 0 8px; font-size: 32px; }
+.auth-subtitle { color: var(--muted); line-height: 1.6; margin: 0 0 25px; }
+.auth-card form { display: flex; flex-direction: column; gap: 9px; }
+.auth-card label { font-size: 13px; font-weight: 700; margin-top: 7px; }
+.auth-card input, .auth-card textarea {
+  width: 100%; padding: 13px 14px; border: 1px solid var(--border);
+  border-radius: 10px; background: #252e38; color: var(--text);
+  font: 14px Arial, sans-serif; outline: none;
+}
+.auth-card input:focus, .auth-card textarea:focus {
+  border-color: var(--accent); box-shadow: 0 0 0 3px #ff784822;
+}
+.auth-card textarea { resize: vertical; min-height: 82px; }
+.auth-card .btn { margin-top: 12px; font-size: 14px; }
+.auth-switch { text-align: center; color: var(--muted); font-size: 13px; margin: 24px 0 0; }
+.auth-switch a { color: var(--accent); font-weight: 700; }
+.form-message { min-height: 18px; margin: 2px 0; font-size: 12px; }
+.form-message.error { color: #ff9a83; }
+.text-button { border: 0; background: transparent; color: var(--muted); padding: 10px; cursor: pointer; }
+[hidden] { display: none !important; }
+.login-nav-btn {
+  display: inline-block; background: var(--accent); color: #202630;
+  border-radius: 10px; padding: 10px 17px; font-weight: 700; font-size: 14px;
+}
+.login-nav-btn:hover { color: #202630; filter: brightness(1.08); }
+@media (max-width: 620px) {
+  .auth-card { padding: 26px 21px; }
+  .auth-nav { padding: 0 5%; }
+  .auth-back { font-size: 12px; }
+  .auth-shell { padding: 28px 14px; }
+  .login-nav-btn { padding: 9px 11px; }
+}

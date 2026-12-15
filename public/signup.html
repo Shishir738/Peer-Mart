@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign Up | Peer Mart</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+  <header class="nav auth-nav">
+    <a class="brand" href="index.html"><b>PM</b> Peer Mart</a>
+    <a class="auth-back" href="login.html">Already registered? Login</a>
+  </header>
+  <main class="auth-shell">
+    <section class="auth-card signup-card">
+      <span class="pill">🎓 Join your college community</span>
+      <div id="detailsStep">
+        <h1>Create your account</h1>
+        <p class="auth-subtitle">First, tell us a little about yourself.</p>
+        <form id="detailsForm">
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" autocomplete="name" placeholder="Your name" required maxlength="100">
+          <label for="phone">Phone number</label>
+          <input id="phone" type="tel" autocomplete="tel" placeholder="Your phone number" required maxlength="20">
+          <label for="address">Address</label>
+          <textarea id="address" autocomplete="street-address" placeholder="Your address" required rows="3"></textarea>
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <label for="collegeId">5-digit college ID</label>
+          <input id="collegeId" type="text" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" placeholder="e.g. 12345" required>
+          <p id="detailsError" class="form-message error" role="alert"></p>
+          <button class="btn wide" type="submit">Continue to set password</button>
+        </form>
+      </div>
+      <div id="passwordStep" hidden>
+        <h1>Set your password</h1>
+        <p class="auth-subtitle">Choose a password that is exactly 7 characters long.</p>
+        <form id="passwordForm">
+          <label for="newPassword">Password (7 characters)</label>
+          <input id="newPassword" type="password" minlength="7" maxlength="7" autocomplete="new-password" placeholder="Create a 7-character password" required>
+          <label for="confirmPassword">Confirm password</label>
+          <input id="confirmPassword" type="password" minlength="7" maxlength="7" autocomplete="new-password" placeholder="Enter it again" required>
+          <p id="passwordError" class="form-message error" role="alert"></p>
+          <button class="btn wide" type="submit">Create account</button>
+          <button class="text-button" id="backToDetails" type="button">← Edit my details</button>
+        </form>
+      </div>
+      <p class="auth-switch">Already have an account? <a href="login.html">Login</a></p>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

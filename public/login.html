@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login | Peer Mart</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body class="auth-page">
+  <header class="nav auth-nav">
+    <a class="brand" href="index.html"><b>PM</b> Peer Mart</a>
+    <a class="auth-back" href="index.html">← Back to marketplace</a>
+  </header>
+  <main class="auth-shell">
+    <section class="auth-card">
+      <span class="pill">🎓 Your campus marketplace</span>
+      <h1>Welcome back</h1>
+      <p class="auth-subtitle">Log in to buy, sell and share with your college community.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Email address</label>
+        <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <p id="loginError" class="form-message error" role="alert"></p>
+        <button class="btn wide" type="submit">Login</button>
+      </form>
+      <p class="auth-switch">New to Peer Mart? <a href="signup.html">Create an account</a></p>
+    </section>
+  </main>
+  <script src="auth.js"></script>
+</body>
+</html>

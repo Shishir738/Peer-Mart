@@ -1,0 +1,18 @@
+{
+  "name": "peer-mart-local-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Peer Mart student marketplace (static frontend in public/, Vercel serverless API in api/, Aiven MySQL)",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^4.22.3",
+    "mysql2": "^3.26.7"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

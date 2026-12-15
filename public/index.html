@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peer Mart | Student Marketplace</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#home"><b>PM</b> Peer Mart</a>
+  <nav><a href="#home">Home</a><a href="#market">Marketplace</a><a href="#sell">Sell / Donate</a><a href="#how">How It Works</a></nav>
+  <div class="actions"><button id="ordersBtn" aria-label="Open cart">🛒 Cart <i id="count">0</i></button><a class="nav-text-link" id="myListingsLink" href="my-listings.html" hidden>My Listings</a><button id="profileBtn" class="dark" hidden>My Profile</button><a class="login-nav-btn" id="loginLink" href="login.html">Login</a></div>
+</header>
+
+<section class="hero" id="home">
+  <div class="heroText">
+    <span class="pill">🎓 Built for students, by students</span>
+    <h1>Find it.<br><em>Share it.</em><br>Pass it on.</h1>
+    <p>Buy, sell, lend or donate useful items within your college community.</p>
+    <div class="heroBtns"><a class="btn" href="#market">Explore Marketplace →</a><a class="outline" href="#sell">List an Item</a></div>
+    <div class="stats"><span><b>250+</b>Listings</span><span><b>500+</b>Students</span><span><b>100+</b>Items Shared</span></div>
+  </div>
+  <div class="feature">
+    <small>FEATURED TODAY <strong>● Available</strong></small>
+    <div class="book">📚</div>
+    <div class="featureInfo"><div><label>BOOKS</label><h3>Data Structures & Algorithms</h3><p>Good condition · Semester 3</p></div><b>₹350</b></div>
+    <button class="btn wide" onclick="openBuyOptions(1)">Buy Now</button>
+  </div>
+</section>
+
+<section class="section" id="market">
+  <div class="head"><div><label>MARKETPLACE</label><h2>Discover useful stuff</h2></div><div class="search">⌕ <input id="search" placeholder="Search books, calculators, notes..."></div></div>
+  <div class="cats"><button class="active" data-cat="All">All</button><button data-cat="Books">📚 Books</button><button data-cat="Notes">📝 Notes</button><button data-cat="Electronics">💻 Electronics</button><button data-cat="Stationery">✏️ Stationery</button><button data-cat="Other">📦 Other</button></div>
+  <div class="grid" id="products"></div>
+</section>
+
+<section class="sell" id="sell">
+  <div><label>GIVE YOUR ITEMS A SECOND LIFE</label><h2>Have something another student could use?</h2><p>List unused books, notes, electronics and other useful items for students in your college.</p><ul><li>✓ Set your own price</li><li>✓ Choose Sell, Lend or Donate</li><li>✓ Connect with students on campus</li></ul></div>
+  <form id="form">
+    <h3>Create a listing</h3><input id="title" required placeholder="Item name">
+    <div class="two"><select id="category" required><option value="">Category</option><option>Books</option><option>Notes</option><option>Electronics</option><option>Stationery</option><option>Other</option></select><input id="price" type="number" min="0" placeholder="Price (₹)"></div>
+    <div class="two"><select id="type"><option>Sell</option><option>Lend</option><option>Donate</option></select><select id="condition"><option>Like New</option><option>Good</option><option>Used</option></select></div>
+    <textarea id="desc" placeholder="Short description"></textarea><button class="btn wide">Publish Listing</button>
+  </form>
+</section>
+
+<section class="section how" id="how"><div class="center"><label>SIMPLE & CONVENIENT</label><h2>How Peer Mart works</h2></div>
+<div class="steps"><article><b>01</b><span>👤</span><h3>Create your profile</h3><p>Register with your college details and create your student profile.</p></article><article><b>02</b><span>🔎</span><h3>Find an item</h3><p>Browse categories or search for exactly what you need.</p></article><article><b>03</b><span>🤝</span><h3>Buy, lend or claim</h3><p>Choose an available listing and complete the process.</p></article><article><b>04</b><span>📦</span><h3>Exchange</h3><p>The order is recorded and the item can be exchanged within the college.</p></article></div></section>
+
+<footer><div><a class="brand" href="#home"><b>PM</b> Peer Mart</a><p>A student marketplace for sharing useful resources.</p></div><div class="links"><a href="#market">Marketplace</a><a href="#sell">List an Item</a><a href="#how">How It Works</a></div><small>© 2026 Peer Mart · College Community Marketplace</small></footer>
+
+<div class="modal" id="modal"><div class="box"><button class="close" onclick="closeModal()">×</button><h2 id="modalTitle">My Orders</h2><div id="modalBody"></div></div></div>
+<div id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

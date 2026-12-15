@@ -1,0 +1,26 @@
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(30) NOT NULL,
+  address VARCHAR(255) NOT NULL,
+  email VARCHAR(180) NOT NULL UNIQUE,
+  college_id CHAR(5) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(180) NOT NULL,
+  category VARCHAR(60) NOT NULL,
+  price INT NOT NULL DEFAULT 0,
+  emoji VARCHAR(16) NOT NULL DEFAULT '📦',
+  bg_color VARCHAR(24) NOT NULL DEFAULT '#fff0d8',
+  description VARCHAR(255) NOT NULL DEFAULT 'Student listing',
+  status VARCHAR(32) NOT NULL DEFAULT 'available',
+  is_default BOOLEAN NOT NULL DEFAULT FALSE,
+  owner_name VARCHAR(120) NOT NULL,
+  owner_phone VARCHAR(30) NOT NULL,
+  owner_address VARCHAR(255) NOT NULL,
+  owner_email VARCHAR(180) NOT NULL,
+  owner_college_id CHAR(5) NOT NULL
+);

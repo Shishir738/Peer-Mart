@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Cart | Peer Mart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="utility-page">
+  <header class="nav">
+    <a class="brand" href="index.html"><b>PM</b> Peer Mart</a>
+    <div class="actions">
+      <a class="nav-text-link" id="myListingsLink" href="my-listings.html" hidden>My Listings</a>
+      <a class="login-nav-btn" id="loginLink" href="login.html">Login</a>
+    </div>
+  </header>
+  <main class="utility-shell">
+    <div class="utility-heading"><div><label>YOUR SELECTIONS</label><h1>My Cart <span class="cart-count" id="cartCount">0</span></h1><p>Review your selected items and contact each seller to arrange payment or exchange.</p></div><a class="outline" href="index.html#market">← Continue shopping</a></div>
+    <section id="cartItems" class="cart-list"></section>
+    <aside class="cart-summary"><div><span>Total for Pay selections</span><strong id="cartTotal">₹0</strong></div><p>Payments are not processed online in this demo. Contact the seller to complete the transaction.</p><button class="remove-btn" id="clearCart" type="button">Clear cart</button></aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
