@@ -13,7 +13,8 @@ let productsCache = [];
 
 function readJSON(key, fallback) {
   try {
-    const value = JSON.parse(localStorage.getItem(key));
+    const raw = localStorage.getItem(key) ?? sessionStorage.getItem(key);
+    const value = JSON.parse(raw);
     return value ?? fallback;
   } catch {
     return fallback;
@@ -68,7 +69,10 @@ function updateNav() {
   if (listings) listings.hidden = !user;
 
   const profile = document.getElementById("profileBtn");
-  if (profile) profile.textContent = user ? "My Profile" : "Login";
+  if (profile) {
+    profile.hidden = !user;
+    profile.textContent = "My Profile";
+  }
 }
 
 async function fetchProductsFromServer() {
@@ -139,26 +143,26 @@ if (document.getElementById("products")) {
 
     productsRoot.innerHTML = visible.length
       ? visible.map((item) => `
-        <article class="card">
-          <div class="pic" style="background:${escapeHTML(item.b || "#fff0d8")}">
-            ${escapeHTML(item.e || "📦")}
-          </div>
-
-          <div class="cardbody">
-            <div class="meta">
-              <label>${escapeHTML(item.c)}</label>
-              <b>${Number(item.p) ? `₹${Number(item.p)}` : "FREE"}</b>
+          <article class="card">
+            <div class="pic" style="background:${escapeHTML(item.b || "#fff0d8")}">
+              ${escapeHTML(item.e || "📦")}
             </div>
 
-            <h3>${escapeHTML(item.t)}</h3>
-            <p>${escapeHTML(item.d || "Student listing")}</p>
+            <div class="cardbody">
+              <div class="meta">
+                <label>${escapeHTML(item.c)}</label>
+                <b>${Number(item.p) ? `₹${Number(item.p)}` : "FREE"}</b>
+              </div>
 
-            <button class="buy" onclick="openBuyOptions(${Number(item.id)})">
-              ${Number(item.p) ? "Buy Now" : "Get Item"}
-            </button>
-          </div>
-        </article>
-      `).join("")
+              <h3>${escapeHTML(item.t)}</h3>
+              <p>${escapeHTML(item.d || "Student listing")}</p>
+
+              <button class="buy" onclick="openBuyOptions(${Number(item.id)})">
+                ${Number(item.p) ? "Buy Now" : "Get Item"}
+              </button>
+            </div>
+          </article>
+        `).join("")
       : "<p>No items found.</p>";
   }
 
@@ -341,6 +345,7 @@ if (document.getElementById("products")) {
 
   window.logoutUser = function() {
     localStorage.removeItem(SESSION_KEY);
+    sessionStorage.removeItem(SESSION_KEY);
     window.location.reload();
   };
 
@@ -508,6 +513,25 @@ if (document.getElementById("myListings")) {
       </div>
     `;
   } else {
+    window.deleteMyListing = async function(productId) {
+      try {
+        const res = await fetch(`/api/products/${encodeURIComponent(productId)}`, {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ownerEmail: user.email })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          alert(data.error || "Could not remove listing.");
+          return;
+        }
+        await fetchProductsFromServer();
+        renderMyListings();
+      } catch {
+        alert("Network error while removing listing.");
+      }
+    };
+
     function renderMyListings() {
       const own = productsCache.filter((item) =>
         !item.isDefault &&
@@ -521,8 +545,8 @@ if (document.getElementById("myListings")) {
               item.status === "exchanged"
                 ? "Exchanged"
                 : item.status === "sold"
-                  ? "Sold / Claimed"
-                  : "Available";
+                ? "Sold / Claimed"
+                : "Available";
 
             return `
               <article class="my-listing-item">
@@ -539,6 +563,14 @@ if (document.getElementById("myListings")) {
                     <p><b>Status:</b> ${statusLabel}</p>
                   </div>
                 </div>
+
+                <button
+                  class="remove-btn"
+                  type="button"
+                  onclick="deleteMyListing(${Number(item.id)})"
+                >
+                  Remove
+                </button>
               </article>
             `;
           }).join("")
